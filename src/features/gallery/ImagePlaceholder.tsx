@@ -7,10 +7,11 @@ export function ImagePlaceholder({ asset }: { asset: Asset }) {
   return (
     <div
       data-placeholder={asset.id}
-      className="mx-auto grid w-full max-w-xs place-items-center border"
+      className="photo-slot"
       style={{ aspectRatio: asset.ratio.replace(':', ' / ') }}
     >
-      {asset.id} — {t('common:pending')}
+      <span>{asset.id}</span>
+      <small>{t('common:pending')}</small>
     </div>
   )
 }

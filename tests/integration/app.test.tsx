@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { prepare } from '../../src/app/prepare'
@@ -12,9 +12,17 @@ it('uses the URL over storage and navigates within the locale', async () => {
       {(await prepare(path)).content}
     </MemoryRouter>,
   )
-  expect(screen.getByText(/BL-02/)).toHaveStyle({ aspectRatio: '3 / 4' })
+  expect(screen.getAllByText('BL-02')[0].parentElement).toHaveStyle({
+    aspectRatio: '3 / 4',
+  })
   expect(localStorage.getItem('noorani.language')).toBe('hi')
-  await user.click(screen.getAllByRole('link', { name: 'सेवाएँ' })[0])
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('सेवाएँ')
+  await user.click(
+    within(screen.getByRole('banner')).getAllByRole('link', {
+      name: 'सेवाएँ',
+    })[0],
+  )
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'सेवाएँ' }),
+  ).toHaveTextContent('सेवाएँ')
   expect(document.documentElement.lang).toBe('hi')
 })

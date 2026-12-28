@@ -1,0 +1,579 @@
+main {
+  --gap: clamp(1.25rem, 3vw, 3rem);
+  --ink: var(--color-noir);
+  --paper: var(--color-ivory);
+  --gold: var(--color-champagne);
+  --tint: var(--color-neutral);
+  --muted: var(--color-charcoal);
+  --pad: var(--spacing-section);
+}
+main h1 {
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
+  text-wrap: balance;
+}
+main h2,
+.years,
+.prices summary span,
+.channels a {
+  font: 400 var(--text-title)/1.24 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+main h3 {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.35;
+}
+main p,
+main address,
+main li,
+main details {
+  line-height: 1.8;
+  color: var(--muted);
+  font-style: normal;
+}
+main p,
+main address {
+  margin-block: 1.2rem;
+  max-width: 60ch;
+}
+main small {
+  display: block;
+  font-size: var(--text-label);
+  color: var(--muted);
+}
+main :is(button, a, summary) {
+  min-height: 44px;
+}
+main button:disabled {
+  cursor: default;
+  opacity: 0.76;
+}
+main .btn.text,
+.under {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.4em;
+}
+main .btn.text:hover,
+.under:hover {
+  text-decoration-color: currentColor;
+}
+main .outline {
+  outline: none;
+}
+main .btn.outline:focus-visible {
+  outline: 2px solid var(--gold);
+}
+.center,
+.pageIntro:not(:has(.photo-slot, figure)) {
+  text-align: center;
+}
+.center p,
+.pageIntro:not(:has(.photo-slot, figure)) p {
+  margin-inline: auto;
+}
+.blockSpace,
+.pageIntro,
+.hero,
+.service,
+form.reading,
+.years {
+  padding-block: var(--pad);
+}
+.wash,
+.status {
+  background: color-mix(in srgb, var(--tint) 55%, var(--paper));
+}
+.duo,
+.tiles,
+.steps,
+.fields,
+.privacy,
+.channels {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+}
+.duo > *,
+.fields > * {
+  min-width: 0;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.6;
+}
+:lang(en) .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font-size: 0.76rem;
+}
+.eyebrow:before,
+.eyebrow:after {
+  content: "";
+  height: 1px;
+  width: 2.8rem;
+  background: var(--gold);
+}
+.eyebrow:after {
+  display: none;
+}
+.center .eyebrow,
+.pageIntro:not(.duo) .eyebrow,
+.intro .eyebrow {
+  justify-content: center;
+}
+.center .eyebrow:after,
+.pageIntro:not(.duo) .eyebrow:after,
+.intro .eyebrow:after {
+  display: block;
+}
+.hero {
+  padding-top: var(--gap);
+}
+.hero:not(:has(.portrait)) {
+  text-align: center;
+  min-height: 60vh;
+}
+.hero:not(:has(.portrait)) :is(.eyebrow, .actions) {
+  justify-content: center;
+}
+.hero:not(:has(.portrait)) p {
+  margin-inline: auto;
+}
+.hero h1 {
+  font-size: clamp(2rem, 8.9vw, 4.6rem);
+}
+.portrait {
+  grid-row: 1;
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  justify-self: center;
+}
+.portrait:before {
+  content: "";
+  position: absolute;
+  inset: 0.9rem;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+  z-index: 1;
+}
+.actions,
+.row,
+.jumps,
+.highlights {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.intro .actions {
+  justify-content: center;
+}
+.row {
+  justify-content: space-between;
+}
+.row button,
+.viewer > button:first-child {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: var(--rule);
+  border-radius: 50%;
+}
+.row button:hover {
+  background: var(--tint);
+}
+.highlights {
+  background: var(--ink);
+  justify-content: space-evenly;
+  padding: 2rem var(--spacing-gutter);
+  gap: 1.5rem;
+}
+.highlights li {
+  color: var(--paper);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  flex: 1 1 40%;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.highlights svg {
+  color: var(--gold);
+  stroke-width: 1.25;
+}
+.tiles,
+.steps,
+.rail,
+.masonry {
+  margin-top: 2rem;
+}
+.tiles,
+.steps {
+  align-items: start;
+}
+.tiles h3,
+.steps h3 {
+  margin-top: 1rem;
+}
+.tiles h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: var(--rule);
+  padding-bottom: 1rem;
+}
+.tiles svg {
+  flex: none;
+  transition: transform var(--motion);
+}
+.tiles a:hover svg {
+  transform: translate(3px, -3px);
+}
+.photo-slot,
+.mapSpace {
+  width: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--tint),
+    color-mix(in srgb, var(--paper) 60%, var(--tint)),
+    var(--tint)
+  );
+  border: var(--rule);
+  gap: 0.6rem;
+}
+.photo-slot span {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+}
+.photo-slot:before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  margin-bottom: 0.7rem;
+}
+.mapSpace {
+  min-height: 18rem;
+  padding: 2rem;
+}
+.photograph {
+  width: 100%;
+  position: relative;
+}
+.photograph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photograph figcaption {
+  position: absolute;
+  bottom: 0;
+  background: var(--paper);
+  padding: 0.5rem;
+  font-size: 0.875rem;
+}
+.booking {
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+}
+.booking .wrap {
+  padding-block: var(--pad);
+}
+.booking .primary {
+  background: var(--paper);
+  color: var(--ink);
+  margin-top: 2rem;
+}
+.booking .primary:hover {
+  background: var(--tint);
+}
+.jumps {
+  padding-block: 1rem;
+  justify-content: center;
+  border-block: var(--rule);
+}
+.jumps a,
+.privacy a {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.94rem;
+}
+.jumps a:hover,
+.privacy nav a:hover,
+.service:target,
+.privacy section:target {
+  background: color-mix(in srgb, var(--tint) 42%, var(--paper));
+}
+.service {
+  border-bottom: var(--rule);
+}
+.service ul {
+  margin-block: 1.25rem;
+}
+.service li {
+  padding: 0.6rem 0;
+  border-bottom: var(--rule);
+}
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: var(--gap);
+  padding: 0.5rem 0.5rem 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.design {
+  break-inside: avoid;
+  scroll-snap-align: start;
+  margin-bottom: 1.25rem;
+}
+.design .view {
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+}
+.design small {
+  margin-block: 0.85rem 0.4rem;
+}
+.design .btn {
+  padding-block: 0.5rem;
+}
+.viewer {
+  margin: auto;
+  padding: 1rem;
+  width: min(92vw, 42rem);
+  height: fit-content;
+  max-height: 92dvh;
+}
+.viewer > button:first-child {
+  margin-left: auto;
+}
+.viewer .photograph,
+.viewer .photo-slot {
+  max-width: min(100%, 44vh);
+  margin: 1rem auto;
+}
+.viewer img {
+  object-fit: contain;
+}
+.viewer .actions {
+  justify-content: center;
+}
+.viewer button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.masonry {
+  column-gap: var(--gap);
+}
+.reading {
+  max-width: 52rem;
+  padding-bottom: var(--pad);
+}
+.reading section,
+.privacy section {
+  padding-block: 2rem;
+  border-top: var(--rule);
+}
+.reading details {
+  border: 0;
+  border-bottom: var(--rule);
+  padding: 1rem 0;
+  margin: 0;
+}
+.reading summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  font-weight: 500;
+}
+.reading summary:after {
+  content: "+";
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+.reading details[open] summary:after {
+  content: "−";
+}
+.prices summary span,
+.channels a {
+  font-size: clamp(1.25rem, 2.3vw, 1.9rem);
+}
+.prices summary small {
+  margin-left: auto;
+}
+.prices .row {
+  border-top: var(--rule);
+}
+.years {
+  color: var(--paper);
+  background: var(--ink);
+  margin-block: 2rem;
+  padding-inline: 1rem;
+}
+.channels a {
+  border: var(--rule);
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+.channels a:hover {
+  border-color: var(--gold);
+}
+.status {
+  padding: 2rem;
+}
+.fields {
+  align-items: start;
+  margin-block: 2rem;
+}
+.fields label {
+  display: grid;
+  gap: 0.5rem;
+}
+.reading :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--muted);
+  background: var(--paper);
+  font: inherit;
+}
+.fields label:last-child {
+  grid-column: 1/-1;
+}
+.privacy {
+  align-items: start;
+  padding-bottom: var(--pad);
+}
+.privacy nav {
+  border-left: 2px solid var(--gold);
+}
+@media (width>=40rem) {
+  .tiles,
+  .steps,
+  .channels,
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rail {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+  .masonry {
+    columns: 2;
+  }
+}
+@media (width>=48rem) {
+  .duo:has(> :nth-child(2)),
+  .booking:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero {
+    padding-block: var(--gap);
+  }
+  .hero.duo:has(.portrait) {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 4.9vw, 4.9rem);
+  }
+  .portrait {
+    grid-row: auto;
+  }
+  .highlights li {
+    flex: 1;
+  }
+  .service:nth-of-type(even) > :first-child:not(:only-child) {
+    order: 2;
+  }
+  .privacy {
+    grid-template-columns: 1fr 2fr;
+  }
+  .privacy nav {
+    position: sticky;
+    top: 11rem;
+  }
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (width>=64rem) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rail {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  }
+  .masonry {
+    columns: 3;
+  }
+  .masonry .design:nth-child(3n + 2) {
+    padding-block: 1.5rem;
+  }
+}
+@media (width<40rem) {
+  .hero .actions .btn {
+    flex: 1 1 100%;
+  }
+  .prices summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem;
+  }
+  .prices summary small {
+    margin: 0;
+  }
+  .prices summary:after {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .jumps {
+    justify-content: start;
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .jumps a {
+    flex: none;
+  }
+  .prices .row {
+    gap: 0.25rem;
+  }
+}
+
+.photo-slot,
+.photograph figcaption {
+  color: var(--ink);
+}
+.tiles :is(.photo-slot, .photograph) {
+  aspect-ratio: 3/4 !important;
+}

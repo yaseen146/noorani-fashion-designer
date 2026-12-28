@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import type { Asset } from '@/types/media'
 import { hasModelView } from '@/utils/media'
 import { ImagePlaceholder } from '@/features/gallery/ImagePlaceholder'
-import { Card, ButtonLink, Accordion, Feedback } from './ui'
-import { contactLinks } from '@/integrations/contact'
+import { Card, Feedback } from './ui'
+
 export function ResponsiveImage({
   asset,
   model = false,
@@ -26,7 +26,10 @@ export function ResponsiveImage({
   if (!variant || !source || failed === source.src)
     return <Feedback state="empty" />
   return (
-    <figure>
+    <figure
+      className="photograph"
+      style={{ aspectRatio: asset.ratio.replace(':', ' / ') }}
+    >
       <img
         alt={t(variant.altKey)}
         width={source.width}
@@ -79,36 +82,5 @@ export function ServiceCard({
         ))}
       </ul>
     </Card>
-  )
-}
-export function PricingCard({
-  title,
-  amount,
-}: {
-  title: string
-  amount: number | null
-}) {
-  const { t, i18n } = useTranslation()
-  return (
-    <Accordion title={title}>
-      {amount !== null && (
-        <p>
-          {new Intl.NumberFormat(i18n.language + '-IN', {
-            style: 'currency',
-            currency: 'INR',
-          }).format(amount)}
-        </p>
-      )}
-      <ButtonLink
-        variant="text"
-        href={
-          contactLinks.whatsapp +
-          '?text=' +
-          encodeURIComponent(t('quote') + ' — ' + title)
-        }
-      >
-        {t('quote')}
-      </ButtonLink>
-    </Accordion>
   )
 }

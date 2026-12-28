@@ -51,7 +51,7 @@ test('responsive navigation and focus', async ({ page }, info) => {
   const trigger = page.locator('.menuToggle')
   await trigger.focus()
   await page.keyboard.press('Enter')
-  const dialog = page.locator('dialog')
+  const dialog = page.locator('#mobile-menu')
   await expect(dialog).toBeVisible()
   await expect(dialog.locator('button')).toBeFocused()
   await expect(page.locator('body')).toHaveCSS('overflow', 'hidden')
@@ -90,7 +90,7 @@ test('preview policy matches static HTML and hydration', async ({ page }) => {
       .poll(() => page.evaluate(() => localStorage.getItem('noorani.language')))
       .toBe(path === '/' ? 'en' : path.slice(1, 3))
     await expect(page.locator('[data-placeholder="BL-02"]')).toHaveCount(
-      mode === 'preview' ? 1 : 0,
+      mode === 'preview' ? 2 : 0,
     )
   }
   expect(errors).toEqual([])

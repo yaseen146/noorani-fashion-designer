@@ -7,6 +7,8 @@ for (const locale of locales) {
     locale + ' static content, hydration and navigation',
     async ({ page }) => {
       test.setTimeout(90000)
+      const preview =
+        (await (await page.request.get('/build-mode.txt')).text()) === 'preview'
       const errors: string[] = []
       page.on('pageerror', (e) => errors.push(e.message))
       page.on('console', (m) => {
@@ -27,7 +29,8 @@ for (const locale of locales) {
                 resources[locale].common.line2
             : resources[locale][id].title,
         )
-        await expect(page.getByText(/BL-02/)).toHaveCount(0)
+        if (!preview)
+          await expect(page.locator('[data-placeholder]')).toHaveCount(0)
       }
       await page.reload()
       await expect

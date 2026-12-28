@@ -12,8 +12,6 @@ import {
   MobileContactBar,
   BackToTop,
 } from '@/components/Contact'
-import { showPlaceholders } from '@/config/preview'
-import { Showcase } from '@/features/Showcase'
 export function Layout({
   locale,
   page,
@@ -53,7 +51,6 @@ export function Layout({
       <Navbar compact={scrolled} />
       <main id="content" tabIndex={-1}>
         {children}
-        {showPlaceholders && page === 'home' && <Showcase />}
       </main>
       <Footer />
       <WhatsAppButton />
