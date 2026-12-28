@@ -63,6 +63,8 @@ test('responsive navigation and focus', async ({ page }, info) => {
   await dialog.locator('a[href="/mr/services"]').click()
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL(/\/mr\/services$/)
+  await expect(page).toHaveTitle(/^सेवा \|/)
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await expect(page.locator('header')).toHaveClass('compact')
   await page.locator('.back').click()
