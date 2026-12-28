@@ -22,3 +22,10 @@ export const social = {
   writeReview: null,
 } as const
 export const site = { origin: null, analytics: null } as const
+
+export const approvals = {
+  privacy: false,
+  translations: false,
+  journey: false,
+  indexing: false,
+} as const

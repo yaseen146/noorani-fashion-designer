@@ -4,7 +4,7 @@ import { useSlides } from '@/hooks/useSlides'
 import { usePage } from '@/hooks/usePage'
 import { hasModelView } from '@/utils/media'
 import { assets } from '@/config/assets'
-import { designKey } from '@/data/catalogue'
+
 import { SlideControls } from '@/components/SlideControls'
 import { ResponsiveImage } from '@/components/Cards'
 import { Enquiry } from '@/components/Editorial'
@@ -51,11 +51,10 @@ export function Viewer({
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const { index, move, gestures } = useSlides(ids.length, start)
-  const { t, locale } = usePage()
+  const { t } = usePage()
   const id = ids[index]
   const asset = assets[id]
-  const title =
-    locale === 'en' && !id.startsWith('BL') ? asset.name : t(designKey(id))
+  const title = t('outfits:' + id)
   useEffect(() => {
     const node = ref.current!
     node.showModal()

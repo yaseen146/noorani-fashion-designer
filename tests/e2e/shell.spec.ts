@@ -3,6 +3,7 @@ test('locale history uses client navigation and updates metadata', async ({
   page,
 }) => {
   await page.goto('/about')
+  await page.waitForSelector('html[data-hydrated]')
   await page.evaluate(() => {
     document.body.dataset.session = 'unchanged'
   })
@@ -29,6 +30,7 @@ test('responsive navigation and focus', async ({ page }, info) => {
   for (const width of [1440, 1024, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width >= 1024 ? 900 : 844 })
     await page.goto('/')
+    await page.waitForSelector('html[data-hydrated]')
     await page.evaluate(() => document.fonts.ready)
     if (width === 1440 || width === 390)
       await page.screenshot({ path: info.outputPath(width + '.png') })
@@ -79,6 +81,7 @@ test('preview policy matches static HTML and hydration', async ({ page }) => {
   })
   for (const path of ['/', '/hi/gallery', '/mr/']) {
     const response = await page.goto(path)
+    await page.waitForSelector('html[data-hydrated]')
     expect((await response!.text()).includes('data-placeholder')).toBe(
       mode === 'preview',
     )

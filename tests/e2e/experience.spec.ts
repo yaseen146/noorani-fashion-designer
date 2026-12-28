@@ -1,17 +1,24 @@
 import { test, expect, type Locator } from '@playwright/test'
 async function swipe(target: Locator) {
-  await target.dispatchEvent('touchstart', {
-    touches: [{ identifier: 1, clientX: 260, clientY: 180 }],
-  })
-  await target.dispatchEvent('touchend', {
-    touches: [],
-    changedTouches: [{ identifier: 1, clientX: 40, clientY: 185 }],
+  await target.evaluate((el) => {
+    const emit = (type: string, x: number) => {
+      const touch = { identifier: 1, clientX: x, clientY: 180 }
+      el.dispatchEvent(
+        Object.assign(new Event(type, { bubbles: true }), {
+          touches: type === 'touchstart' ? [touch] : [],
+          changedTouches: [touch],
+        }),
+      )
+    }
+    emit('touchstart', 260)
+    emit('touchend', 40)
   })
 }
 test('featured navigation and filtered viewer', async ({ page }, info) => {
   const preview =
     (await (await page.request.get('/build-mode.txt')).text()) === 'preview'
   await page.goto('/gallery')
+  await page.waitForSelector('html[data-hydrated]')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   if (!preview) {
     await expect(page.locator('.featured')).toHaveCount(0)
@@ -54,6 +61,7 @@ test('static silk fallback and route cleanup', async ({ page }) => {
     }),
   )
   await page.goto('/')
+  await page.waitForSelector('html[data-hydrated]')
   await expect
     .poll(() => page.evaluate(() => sessionStorage.getItem('nf-intro')))
     .toBe('1')
@@ -81,6 +89,7 @@ test('static silk fallback and route cleanup', async ({ page }) => {
 test('restores position after a page change', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/services')
+  await page.waitForSelector('html[data-hydrated]')
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('noorani.language')))
     .toBe('en')

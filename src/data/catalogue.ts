@@ -1,6 +1,6 @@
 import { categories, type Category } from './services'
-import { assets } from '@/config/assets'
-import { showPlaceholders } from '@/config/preview'
+import { assets } from '../config/assets'
+import { showPlaceholders } from '../config/preview'
 export const groups = Object.keys(categories) as Category[]
 export const covers: Record<Category, string> = {
   BL: 'BL-02',
@@ -17,21 +17,3 @@ export const visible = (id: string) =>
 export const catalogue = Object.keys(assets).filter(
   (id) => groups.some((group) => id.startsWith(group + '-')) && visible(id),
 )
-export function designKey(id: string) {
-  const [group, num] = id.split('-')
-  const index = Number(num) - 1
-  if (group === 'KD') return 'extra' + (index + 2)
-  if (group === 'ET')
-    return [
-      'ET0',
-      'ET1',
-      'ET3',
-      'ET2',
-      'ET4',
-      'extra0',
-      'extra1',
-      'ET6',
-      'ET7',
-    ][index]
-  return group + index
-}

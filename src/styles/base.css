@@ -94,6 +94,8 @@ summary {
   text-decoration: underline;
 }
 header {
+  /* Offset mast contraction so links below the header stay put during scroll. */
+  transition: margin-bottom var(--motion);
   position: sticky;
   top: 0;
   background: var(--color-ivory);
@@ -111,6 +113,9 @@ header {
   align-items: center;
   min-height: 78px;
   transition: min-height var(--motion);
+}
+header.compact {
+  margin-bottom: 12px;
 }
 .compact .mast {
   min-height: 66px;
@@ -478,6 +483,9 @@ footer a:hover {
   }
   .compact .logo img {
     width: 10rem;
+  }
+  header.compact {
+    margin-bottom: 32px;
   }
   .compact .mast {
     min-height: 72px;

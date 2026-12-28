@@ -1,3 +1,4 @@
+import { metadata, sitemap, approvedOrigin } from '../src/app/seo'
 import { showPlaceholders } from '../src/config/preview'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
@@ -16,7 +17,18 @@ for (const language of locales) {
     const body = renderToString(
       <StaticRouter location={path}>{content}</StaticRouter>,
     )
+    const { tags, schema } = metadata(locale, page, title, description)
+    const head =
+      tags
+        .map(({ tag: Tag, attrs }) =>
+          renderToStaticMarkup(<Tag data-seo="" {...attrs} />),
+        )
+        .join('') +
+      (schema
+        ? '<script type="application/ld+json" data-seo>' + schema + '</script>'
+        : '')
     const html = template
+      .replace('</head>', () => head + '</head>')
       .replace('lang="en"', 'lang="' + locale + '"')
       .replace(/<title>.*?<\/title>/, () =>
         renderToStaticMarkup(<title>{title}</title>),
@@ -52,4 +64,12 @@ console.log('Generated 24 content pages and 3 error documents')
 await writeFile(
   'dist/build-mode.txt',
   showPlaceholders ? 'preview' : 'production',
+)
+
+const xml = sitemap()
+if (xml) await writeFile('dist/sitemap.xml', xml)
+await writeFile(
+  'dist/robots.txt',
+  'User-agent: *\nDisallow: /\n' +
+    (xml ? 'Sitemap: ' + approvedOrigin() + '/sitemap.xml\n' : ''),
 )

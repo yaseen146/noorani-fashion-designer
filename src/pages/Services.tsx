@@ -28,7 +28,10 @@ export default function Services() {
               <h2>{t(group)}</h2>
               <ul>
                 {services[group].map((name, i) => (
-                  <li key={name}>{t(group + i)}</li>
+                  <li key={name}>
+                    <span>{t(group + i)}</span>{' '}
+                    <Enquiry subject={t(group + i)} />
+                  </li>
                 ))}
               </ul>
               <Enquiry subject={t(group)} />

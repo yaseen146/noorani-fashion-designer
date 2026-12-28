@@ -63,6 +63,7 @@ export function Enquiry({
   const { t } = useTranslation()
   return (
     <ButtonLink
+      aria-label={t(quote ? 'quote' : 'enquire') + ' — ' + subject}
       variant="text"
       href={
         contactLinks.whatsapp +
@@ -81,7 +82,7 @@ export function LocationBlock({ home = false }: { home?: boolean }) {
     <section className="wrap blockSpace duo">
       <div>
         <h2>{t('visit')}</h2>
-        <address>{business.address}</address>
+        <address lang="en">{business.address}</address>
         <a href={contactLinks.call}>{business.phone}</a>
         <p>
           {t('hours')} · {business.hours.opens} – {business.hours.closes} IST

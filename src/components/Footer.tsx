@@ -32,7 +32,7 @@ export function Footer() {
           </div>
           <div>
             <h2>{t('visit')}</h2>
-            <address>{business.address}</address>
+            <address lang="en">{business.address}</address>
             <a href={contactLinks.call}>{business.phone}</a>
             <a href={contactLinks.whatsapp}>WhatsApp</a>
             <p>
@@ -45,9 +45,7 @@ export function Footer() {
           </div>
         </div>
         <div className="copyright">
-          <span>
-            © {new Date().getUTCFullYear()} {business.name}
-          </span>
+          <span>© {business.name}</span>
           <Link to={href(locale, 'privacy')}>{t('privacy:title')}</Link>
         </div>
       </div>

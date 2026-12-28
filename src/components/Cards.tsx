@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { Asset } from '@/types/media'
 import { hasModelView } from '@/utils/media'
 import { ImagePlaceholder } from '@/features/gallery/ImagePlaceholder'
-import { Card, Feedback } from './ui'
+import { Feedback } from './ui'
 
 export function ResponsiveImage({
   asset,
@@ -45,42 +45,5 @@ export function ResponsiveImage({
       />
       {useModel && <figcaption>{t('ai')}</figcaption>}
     </figure>
-  )
-}
-export function OutfitCard({
-  asset,
-  title,
-  onView,
-}: {
-  asset: Asset
-  title: string
-  onView?: () => void
-}) {
-  return (
-    <Card title={title}>
-      <ResponsiveImage asset={asset} />
-      {onView && (
-        <button type="button" onClick={onView}>
-          {title}
-        </button>
-      )}
-    </Card>
-  )
-}
-export function ServiceCard({
-  title,
-  items,
-}: {
-  title: string
-  items: readonly string[]
-}) {
-  return (
-    <Card title={title}>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </Card>
   )
 }
