@@ -11,7 +11,23 @@ Use Node.js 22.19.0 and npm 10.9.3. From the repository root, run:
 1. `npm install` to install dependencies.
 2. `npm run dev` to start Vite. Open the local URL it prints.
 
-Run `npm run lint` for ESLint and `npm run build` to type-check and build into `dist/`.
+Use `npm ci` for a clean install from the committed lockfile.
+
+## Development commands
+
+- `npm run lint` checks TypeScript and TSX with ESLint.
+- `npm run typecheck` checks the app and Vite configuration with TypeScript.
+- `npm run format` applies Prettier to supported project files.
+- `npm run format:check` checks formatting without rewriting files.
+- `npm run build` type-checks and builds the application into `dist/`.
+- `npm run preview` serves the latest production build locally.
+
+## Code conventions
+
+Keep strict TypeScript enabled. Use `@/` for imports rooted in `src/`, such as
+`@/App`. Use PascalCase for React components and camelCase for functions.
+Prettier uses single quotes in JavaScript and TypeScript where possible and
+omits optional semicolons. It also formats TSX, JSON, Markdown and CSS.
 
 ## Styling
 
