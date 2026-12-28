@@ -1,5 +1,2 @@
 @import "tailwindcss";
-
-main {
-  padding-block: 10vh;
-}
+@import "./styles/base.css";

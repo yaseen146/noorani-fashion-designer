@@ -5,32 +5,58 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && npm run prerender",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "prerender": "vite build && vite build --ssr scripts/prerender.tsx --outDir dist-ssr && node dist-ssr/prerender.js",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "optimize:images": "tsx scripts/optimize-images.ts",
+    "validate:assets": "tsx scripts/validate-assets.ts",
+    "validate:i18n": "tsx scripts/validate-i18n.ts",
+    "validate:release": "npm run validate:i18n && npm run validate:assets -- --release"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "i18next": "^27.2.17",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-i18next": "^18.0.5",
+    "react-router-dom": "^7.18.8",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.19.0",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^5.1.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "jsdom": "^27.4.0",
     "prettier": "3.10.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
-    "vite": "^7.2.4"
+    "vite": "^7.2.4",
+    "vitest": "^4.1.12"
   }
 }

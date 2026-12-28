@@ -34,3 +34,5 @@ omits optional semicolons. It also formats TSX, JSON, Markdown and CSS.
 Tailwind CSS v4 runs through the official Vite plugin. Use utilities in JSX
 and keep custom CSS after the Tailwind import in `src/index.css`. Shared
 CSS variables can be defined there in `:root` as the design system evolves.
+
+See [foundation checks](docs/foundation.md) for testing, prerendering and image preparation.
