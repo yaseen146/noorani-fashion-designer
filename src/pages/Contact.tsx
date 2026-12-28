@@ -8,6 +8,7 @@ import { contactLinks } from '@/integrations/contact'
 import { requestUrl, shopTime, validVisit } from '@/utils/appointments'
 function AppointmentForm({ today }: { today?: string }) {
   const { t } = usePage()
+  const [requested, setRequested] = useState(false)
   const [invalid, setInvalid] = useState(false)
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -27,6 +28,7 @@ function AppointmentForm({ today }: { today?: string }) {
       return
     }
     setInvalid(false)
+    setRequested(true)
     window.open(
       requestUrl(t('request'), [
         [t('name'), name],
@@ -39,7 +41,15 @@ function AppointmentForm({ today }: { today?: string }) {
     )
   }
   return (
-    <form className="wrap reading" onSubmit={submit} autoComplete="off">
+    <form
+      className="wrap reading"
+      onSubmit={submit}
+      onInput={() => {
+        setInvalid(false)
+        setRequested(false)
+      }}
+      autoComplete="off"
+    >
       <h2>{t('book')}</h2>
       <p>{t('notice')}</p>
       <fieldset disabled={!today} className="fields">
@@ -77,6 +87,7 @@ function AppointmentForm({ today }: { today?: string }) {
       <button disabled={!today} type="submit" className="btn primary">
         {t('whatsapp')}
       </button>
+      {requested && <p role="status">{t('handoff')}</p>}
     </form>
   )
 }

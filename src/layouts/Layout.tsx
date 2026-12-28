@@ -1,4 +1,3 @@
-import { useLocation, useNavigationType } from 'react-router-dom'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Page } from '@/data/navigation'
@@ -22,14 +21,6 @@ export function Layout({
   children: ReactNode
 }) {
   const { t } = useTranslation()
-  const location = useLocation()
-  const navigation = useNavigationType()
-  useEffect(() => {
-    if (location.hash)
-      document.getElementById(location.hash.slice(1))?.scrollIntoView?.()
-    else if (navigation === 'PUSH' && window.scrollY)
-      window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [location, navigation])
   const [scrolled, setScrolled] = useState(false)
   useDocument(
     locale,

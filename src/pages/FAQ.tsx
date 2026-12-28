@@ -65,6 +65,9 @@ export default function FAQ() {
           onChange={setFilter}
         />
         <div
+          className="answers"
+          key={filter + query}
+          aria-live="polite"
           data-placeholder={
             showPlaceholders && faq.status === 'pending' ? 'faq' : undefined
           }

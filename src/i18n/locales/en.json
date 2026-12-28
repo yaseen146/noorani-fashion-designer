@@ -124,7 +124,16 @@
     "extra1": "Gharara",
     "extra2": "Traditional",
     "extra3": "Western Dress/Frock",
-    "extra4": "Occasion Wear"
+    "extra4": "Occasion Wear",
+    "results": "Designs: {{count}}",
+    "position": "{{number}} of {{total}}",
+    "prevReview": "Previous review",
+    "nextReview": "Next review",
+    "carousel": "Carousel",
+    "translation": "Translation",
+    "readReviews": "View Google reviews",
+    "writeReview": "Write a review",
+    "handoff": "Continue in WhatsApp to send your request."
   },
   "home": {
     "title": "Home",

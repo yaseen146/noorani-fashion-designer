@@ -1,18 +1,19 @@
-import { useRef, useState } from 'react'
+import { useState, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { featured, visible, designKey } from '@/data/catalogue'
 import { assets } from '@/config/assets'
-import { hasModelView } from '@/utils/media'
 import { ResponsiveImage } from '@/components/Cards'
+import { SlideControls } from '@/components/SlideControls'
 import { Enquiry } from '@/components/Editorial'
 import { usePage } from '@/hooks/usePage'
+import { useSlides } from '@/hooks/useSlides'
 import { href } from '@/app/routes'
-export function Design({ id }: { id: string }) {
+import { Viewer } from './Viewer'
+export function Design({ id, ids }: { id: string; ids: string[] }) {
   const { t, locale } = usePage()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [viewing, setViewing] = useState(false)
-  const [model, setModel] = useState(false)
+  const opener = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
   const asset = { ...assets[id], ratio: '3:4' as const }
   const title =
     locale === 'en' && !id.startsWith('BL') ? asset.name : t(designKey(id))
@@ -20,96 +21,84 @@ export function Design({ id }: { id: string }) {
     <div className="design">
       <button
         className="view"
+        ref={opener}
         type="button"
+        aria-haspopup="dialog"
         aria-label={title + ' ' + id}
-        onClick={() => {
-          setViewing(true)
-          dialog.current?.showModal()
-        }}
+        onClick={() => setOpen(true)}
       >
-        <ResponsiveImage asset={asset} sizes="(min-width: 768px) 30vw, 100vw" />
+        <ResponsiveImage asset={asset} sizes="(min-width:768px) 30vw, 100vw" />
       </button>
       <small>
         {t(id.split('-')[0])} · {id}
       </small>
       <h3>{title}</h3>
       <Enquiry subject={title + ' ' + id} />
-      <dialog
-        onClose={() => setViewing(false)}
-        className="viewer"
-        ref={dialog}
-        aria-label={title}
-      >
-        <button
-          type="button"
-          aria-label={t('closeView')}
-          onClick={() => dialog.current?.close()}
-        >
-          <X />
-        </button>
-        <h3>
-          {title} · {id}
-        </h3>
-        {viewing && (
-          <ResponsiveImage asset={asset} model={model} sizes="80vw" />
+      {open &&
+        createPortal(
+          <Viewer
+            ids={ids}
+            start={ids.indexOf(id)}
+            close={() => {
+              setOpen(false)
+              opener.current?.focus({ preventScroll: true })
+            }}
+          />,
+          document.body,
         )}
-        {hasModelView(asset) && (
-          <div className="actions">
-            {['actual', 'model'].map((key, i) => (
-              <button
-                type="button"
-                className="btn outline"
-                key={key}
-                aria-pressed={model === Boolean(i)}
-                onClick={() => setModel(Boolean(i))}
-              >
-                {t(key)}
-              </button>
-            ))}
-          </div>
-        )}
-        <Enquiry subject={title + ' ' + id} />
-      </dialog>
     </div>
   )
 }
 export function Featured() {
   const { t, locale, page } = usePage()
-  const rail = useRef<HTMLDivElement>(null)
   const ids = featured.filter(visible)
+  const { index, move, gestures } = useSlides(ids.length)
+  const region = useRef<HTMLElement>(null)
   if (!ids.length) return null
-  function step(direction: number) {
-    const el = rail.current
-    if (!el) return
-    const stride =
-      el.children[1] instanceof HTMLElement
-        ? el.children[1].offsetLeft - (el.children[0] as HTMLElement).offsetLeft
-        : el.clientWidth
-    const end = el.scrollWidth - el.clientWidth
-    el.scrollLeft =
-      direction > 0 && el.scrollLeft >= end - 1
-        ? 0
-        : direction < 0 && el.scrollLeft <= 1
-          ? end
-          : el.scrollLeft + direction * stride
-  }
   return (
-    <section className="wrap blockSpace">
+    <section
+      className="wrap blockSpace featured"
+      ref={region}
+      tabIndex={0}
+      aria-roledescription={t('carousel')}
+      aria-label={t('featured')}
+      {...gestures}
+      onKeyDown={(e) => {
+        if (
+          (e.key === 'ArrowRight' || e.key === 'ArrowLeft') &&
+          (e.target as HTMLElement).closest('.slide')
+        )
+          region.current?.focus({ preventScroll: true })
+        gestures.onKeyDown(e)
+      }}
+    >
       <div className="row">
         <h2>{t('featured')}</h2>
-        <div className="actions">
-          <button aria-label={t('previous')} onClick={() => step(-1)}>
-            <ArrowLeft />
-          </button>
-          <button aria-label={t('next')} onClick={() => step(1)}>
-            <ArrowRight />
-          </button>
-        </div>
+        <SlideControls count={ids.length} index={index} move={move} />
       </div>
-      <div className="rail" ref={rail}>
-        {ids.map((id) => (
-          <Design key={id} id={id} />
-        ))}
+      <div className="stage">
+        {ids.map((id, i) => {
+          const offset = (i - index + ids.length) % ids.length
+          const side =
+            offset === 0
+              ? 'active'
+              : offset === 1
+                ? 'next'
+                : offset === ids.length - 1
+                  ? 'previous'
+                  : 'away'
+          return (
+            <div
+              className={'slide ' + side}
+              key={id}
+              inert={side !== 'active'}
+              role="group"
+              aria-label={t('position', { number: i + 1, total: ids.length })}
+            >
+              <Design id={id} ids={ids} />
+            </div>
+          )
+        })}
       </div>
       {page === 'home' && (
         <Link className="under" to={href(locale, 'gallery')}>
