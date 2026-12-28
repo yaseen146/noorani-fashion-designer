@@ -1,0 +1,44 @@
+{
+  "common": {
+    "progress": "Website development in progress.",
+    "nav": "Navigation",
+    "error": "Unable to display this page.",
+    "pending": "Photography pending"
+  },
+  "home": {
+    "title": "Home",
+    "description": "Custom tailoring for women and girls in Bopodi, Pune."
+  },
+  "services": {
+    "title": "Services",
+    "description": "Explore 30 tailoring services across six categories."
+  },
+  "gallery": {
+    "title": "Design Gallery",
+    "description": "Outfit photographs are awaiting approval."
+  },
+  "pricing": {
+    "title": "Pricing",
+    "description": "Please request a quotation for your design."
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Over 15 years of tailoring experience in Pune."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "description": "Visit us in Bopodi, Pune. Closed on Fridays."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "description": "Answers to common tailoring questions are under review."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "This site remembers your language preference in this browser when storage is available."
+  },
+  "missing": {
+    "title": "Page not found",
+    "description": "This address does not match a page."
+  }
+}

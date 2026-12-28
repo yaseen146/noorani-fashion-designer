@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test'
+import { navigation } from '../../src/data/navigation'
+import { href, locales } from '../../src/app/routes'
+import { resources } from '../../src/i18n/config'
+for (const locale of locales) {
+  test(
+    locale + ' static content, hydration and navigation',
+    async ({ page }) => {
+      test.setTimeout(90000)
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(e.message))
+      page.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text())
+      })
+      for (const id of navigation) {
+        const url = href(locale, id)
+        const response = await page.goto(url)
+        const html = await response!.text()
+        expect(html).toContain('data-route="' + locale + '/' + id + '"')
+        expect(html).toContain(resources[locale][id].description)
+        expect(html).toContain('<title>' + resources[locale][id].title)
+        await expect(page.locator('html')).toHaveAttribute('lang', locale)
+        await expect(page.getByRole('heading')).toHaveText(
+          resources[locale][id].title,
+        )
+        await expect(page.getByText(/BL-02/)).toHaveCount(0)
+      }
+      await page.reload()
+      await expect
+        .poll(() =>
+          page.evaluate(() => localStorage.getItem('noorani.language')),
+        )
+        .toBe(locale)
+      await page
+        .getByRole('link', {
+          name: resources[locale].gallery.title,
+          exact: true,
+        })
+        .click()
+      await expect(page.getByRole('heading')).toHaveText(
+        resources[locale].gallery.title,
+      )
+      await page.goBack()
+      await expect(page.getByRole('heading')).toHaveText(
+        resources[locale].privacy.title,
+      )
+      expect(errors).toEqual([])
+      expect((await page.goto(href(locale, 'missing')))?.status()).toBe(404)
+      await expect(page.getByRole('heading')).toHaveText(
+        resources[locale].missing.title,
+      )
+    },
+  )
+}

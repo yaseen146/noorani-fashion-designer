@@ -1,0 +1,26 @@
+export const outfits = {
+  BL: ['Regular', 'Designer', 'Bridal', 'Padded'],
+  ET: [
+    'Salwar Suit',
+    'Punjabi Dress',
+    'Anarkali',
+    'Kurti',
+    'Lehenga Choli',
+    'Sharara',
+    'Gharara',
+    'Palazzo Suit',
+    'Patiala Suit',
+  ],
+  WE: [
+    'Western Dress',
+    'Indo-Western Outfit',
+    'Gown',
+    'Designer Top',
+    'Skirt',
+    'Trousers & Pants',
+    'Co-ord Set',
+    'Jumpsuit',
+  ],
+  OC: ['Bridal Wear', 'Wedding Outfit', 'Party Wear', 'Festive Wear'],
+  KD: ['Traditional', 'Western Dress/Frock', 'Occasion Wear'],
+} as const
