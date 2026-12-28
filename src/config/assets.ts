@@ -1,10 +1,15 @@
 import type { Asset, Ratio } from '../types/media'
 import { outfits } from '../data/outfits'
 import { services } from '../data/services'
+export const heroSources = {
+  'HERO-01': 'WE-02',
+  'HERO-02': 'WE-03',
+  'HERO-03': 'BL-02',
+} as const
 const groups = {
   ...outfits,
   SP: services.SP,
-  HERO: ['WE-02', 'WE-03', 'BL-02'],
+  HERO: Object.values(heroSources),
   BN: ['About', 'Contact', 'Appointment', 'Services'],
   PR: ['Consultation', 'Measurements', 'Stitching', 'Final fitting'],
 }
@@ -28,4 +33,19 @@ for (const [prefix, names] of Object.entries(groups)) {
       modelPairApproved: false,
     }
   })
+}
+
+export function heroAsset(id: keyof typeof heroSources): Asset {
+  const source = assets[heroSources[id]]
+  const crop = assets[id]
+  return {
+    ...source,
+    ratio: '4:5',
+    actual: crop.status === 'ready' ? crop.actual : source.actual,
+    model: crop.status === 'ready' ? crop.model : source.model,
+    modelPairApproved:
+      crop.status === 'ready'
+        ? crop.modelPairApproved
+        : source.modelPairApproved,
+  }
 }

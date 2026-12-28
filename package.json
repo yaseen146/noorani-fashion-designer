@@ -17,7 +17,8 @@
     "optimize:images": "tsx scripts/optimize-images.ts",
     "validate:assets": "tsx scripts/validate-assets.ts",
     "validate:i18n": "tsx scripts/validate-i18n.ts",
-    "validate:release": "npm run validate:i18n && npm run validate:assets -- --release"
+    "validate:release": "npm run validate:i18n && npm run validate:assets -- --release && tsx scripts/check-output.ts",
+    "build:preview": "vite build --mode design-preview && vite build --mode design-preview --ssr scripts/prerender.tsx --outDir dist-ssr && node dist-ssr/prerender.js"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

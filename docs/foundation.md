@@ -9,3 +9,5 @@ Serve directory index files for valid URLs. Configure the host to serve /hi/404.
 Use npm run validate:i18n and npm run validate:assets during development. Put approved originals such as BL-02_actual.jpg and BL-02_model.png in ignored assets-original/. Run npm run optimize:images and review the WebP files before registering their paths, dimensions and translated alt keys. Verify visual fidelity and permission manually before enabling a pair. Only stage approved derivatives.
 
 npm run validate:release currently checks translation coverage and requires approved hero media. Full business content, hosting, privacy and SEO checks remain future release work.
+
+Run npm run build:preview for a static design preview with labeled placeholders, then npm run preview. Development uses the same placeholder policy. npm run build excludes these placeholders. All builds remain noindex during development. Validate release output only after a production build. HERO slots inherit their outfit imagery unless a reviewed crop is ready.

@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import { assets } from '../src/config/assets'
+import { assets, heroAsset, heroSources } from '../src/config/assets'
 import { hasModelView } from '../src/utils/media'
 const strict = process.argv.includes('--release')
 const ready = Object.values(assets).filter((a) => a.status === 'ready')
@@ -32,5 +32,9 @@ console.log(
     Object.keys(assets).length +
     ' registered assets',
 )
-if (strict && !ready.some((a) => a.id.startsWith('HERO-')))
+const heroes = (
+  Object.keys(heroSources) as Array<keyof typeof heroSources>
+).map(heroAsset)
+if (heroes.some((asset) => !asset.id)) throw Error('Unknown hero source')
+if (strict && !heroes.some((asset) => asset.status === 'ready' && asset.actual))
   throw Error('Release needs an approved hero')

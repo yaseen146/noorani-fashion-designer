@@ -1,3 +1,4 @@
+import { showPlaceholders } from '../src/config/preview'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { renderToString, renderToStaticMarkup } from 'react-dom/server'
@@ -34,6 +35,10 @@ for (const language of locales) {
           body +
           '</div>',
       )
+    if (!html.includes('name="robots" content="noindex'))
+      throw Error('Missing noindex')
+    if (!showPlaceholders && html.includes('data-placeholder'))
+      throw Error('Unexpected placeholder')
     const file =
       page === 'missing'
         ? 'dist' + href(locale, 'home') + '404.html'
@@ -43,3 +48,8 @@ for (const language of locales) {
   }
 }
 console.log('Generated 24 content pages and 3 error documents')
+
+await writeFile(
+  'dist/build-mode.txt',
+  showPlaceholders ? 'preview' : 'production',
+)
