@@ -1,0 +1,70 @@
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Playfair;
+  src: url("@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Playfair;
+  src: url("@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2")
+    format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: NotoSans;
+  src: url("@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: NotoSerif;
+  src: url("@fontsource-variable/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@theme static {
+  --color-ivory: #faf8f5;
+  --color-neutral: #e8e3dd;
+  --color-champagne: #c4a77d;
+  --color-charcoal: #393633;
+  --color-noir: #141414;
+  --font-display: Playfair, Georgia, serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --text-hero: clamp(2rem, 7.4vw, 5rem);
+  --text-label: 0.875rem;
+  --text-title: clamp(1.6rem, 4vw, 3rem);
+  --spacing-gutter: clamp(1rem, 5vw, 5rem);
+  --spacing-section: clamp(3rem, 7vw, 6rem);
+  --container-site: 82rem;
+  --radius-control: 2px;
+  --shadow-float: 0 5px 20px #14141420;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --ease-editorial: cubic-bezier(0.22, 0.68, 0.33, 1);
+}
+:root {
+  --rule: 1px solid var(--color-neutral);
+  --layer-nav: 20;
+  --layer-actions: 15;
+  --layer-skip: 30;
+  --fast: 180ms;
+  --slow: 320ms;
+  --motion: var(--fast) var(--ease-editorial);
+  --bar: calc(4.25rem + env(safe-area-inset-bottom));
+}
+html:is(:lang(hi), :lang(mr)) {
+  --font-display: NotoSerif, Playfair, serif;
+  --font-body: NotoSans, Inter, sans-serif;
+}
