@@ -20,8 +20,12 @@ for (const locale of locales) {
         expect(html).toContain(resources[locale][id].description)
         expect(html).toContain('<title>' + resources[locale][id].title)
         await expect(page.locator('html')).toHaveAttribute('lang', locale)
-        await expect(page.getByRole('heading')).toHaveText(
-          resources[locale][id].title,
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          id === 'home'
+            ? resources[locale].common.line1 +
+                ' ' +
+                resources[locale].common.line2
+            : resources[locale][id].title,
         )
         await expect(page.getByText(/BL-02/)).toHaveCount(0)
       }
@@ -32,21 +36,22 @@ for (const locale of locales) {
         )
         .toBe(locale)
       await page
+        .locator('header > nav')
         .getByRole('link', {
-          name: resources[locale].gallery.title,
+          name: resources[locale].common.gallery,
           exact: true,
         })
         .click()
-      await expect(page.getByRole('heading')).toHaveText(
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
         resources[locale].gallery.title,
       )
       await page.goBack()
-      await expect(page.getByRole('heading')).toHaveText(
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
         resources[locale].privacy.title,
       )
       expect(errors).toEqual([])
       expect((await page.goto(href(locale, 'missing')))?.status()).toBe(404)
-      await expect(page.getByRole('heading')).toHaveText(
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(
         resources[locale].missing.title,
       )
     },

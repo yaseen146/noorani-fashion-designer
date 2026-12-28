@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="300"
+   height="300"
+   viewBox="0 0 300 300"
+   role="img"
+   version="1.1"
+   id="svg4"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <title
+     id="title1">Noorani Fashion Designer</title>
+  <path
+     d="M150 4L296 150L150 296L4 150Z"
+     fill="none"
+     stroke="#C4A77D"
+     stroke-width="2.6"
+     id="path1" />
+  <path
+     d="M78 85 H112 L183 186 V106 Q183 88 165 88 V85 H204 V88 Q188 88 188 106 V216 H183 L98 96 V194 Q98 211 116 211 V214 H76 V211 Q93 211 93 194 V103 Q93 88 78 88 Z"
+     fill="#141414"
+     id="path2" />
+  <path
+     d="M146 105 H230 L223 137 H220 Q221 109 199 109 H175 L164 159 H182 Q197 159 203 140 H206 L196 183 H193 Q195 163 181 163 H163 L153 211 Q151 223 170 223 V226 H118 L119 223 Q133 223 136 211 L156 119 Q159 108 145 108 Z"
+     fill="#C4A77D"
+     id="path3" />
+  <path
+     d="M183 140V178H188V140Z"
+     fill="#141414"
+     id="path4" />
+</svg>

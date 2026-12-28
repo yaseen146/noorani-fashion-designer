@@ -21,6 +21,10 @@
     "build:preview": "vite build --mode design-preview && vite build --mode design-preview --ssr scripts/prerender.tsx --outDir dist-ssr && node dist-ssr/prerender.js"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-sans-devanagari": "^6.0.0",
+    "@fontsource-variable/noto-serif-devanagari": "^6.0.0",
+    "@fontsource-variable/playfair-display": "^6.0.1",
     "@gsap/react": "^2.1.2",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
