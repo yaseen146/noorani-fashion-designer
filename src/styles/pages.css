@@ -215,7 +215,7 @@ form.reading,
 }
 .tiles,
 .steps,
-.rail,
+.stage,
 .masonry {
   margin-top: 2rem;
 }
@@ -337,17 +337,7 @@ form.reading,
   padding: 0.6rem 0;
   border-bottom: var(--rule);
 }
-.rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 82%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  gap: var(--gap);
-  padding: 0.5rem 0.5rem 1.25rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gold) transparent;
-}
+
 .design {
   break-inside: avoid;
   scroll-snap-align: start;
@@ -486,9 +476,7 @@ form.reading,
   .fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .rail {
-    grid-auto-columns: calc((100% - var(--gap)) / 2);
-  }
+
   .masonry {
     columns: 2;
   }
@@ -531,13 +519,11 @@ form.reading,
   .tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .rail {
-    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
-  }
+
   .masonry {
     columns: 3;
   }
-  .masonry .design:nth-child(3n + 2) {
+  .masonry .cell:nth-child(3n + 2) {
     padding-block: 1.5rem;
   }
 }

@@ -1,3 +1,4 @@
+import { PageEntry } from './animations/PageEntry'
 import { Suspense, type ComponentType } from 'react'
 import { useLocation } from 'react-router-dom'
 import type { i18n } from 'i18next'
@@ -26,7 +27,9 @@ export default function App({
       <ErrorBoundary key={pathname} message={instance.t('common:error')}>
         <Layout locale={locale} page={page}>
           <Suspense fallback={<Feedback state="loading" />}>
-            <Content />
+            <PageEntry>
+              <Content />
+            </PageEntry>
           </Suspense>
         </Layout>
       </ErrorBoundary>

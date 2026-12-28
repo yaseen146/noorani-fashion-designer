@@ -1,3 +1,5 @@
+import { HomeEffects } from '@/animations/HomeEffects'
+import { ReviewCarousel } from '@/features/ReviewCarousel'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Scissors, MapPin, Layers, Clock } from 'lucide-react'
 import { href } from '@/app/routes'
@@ -11,45 +13,40 @@ import { usePage } from '@/hooks/usePage'
 import { ResponsiveImage } from '@/components/Cards'
 import { RouteLink } from '@/components/ui'
 import { Featured } from '@/features/gallery/Designs'
-function Review({ text, attribution }: { text: string; attribution: string }) {
-  return (
-    <blockquote>
-      {text}
-      <cite>{attribution}</cite>
-    </blockquote>
-  )
-}
 export default function Home() {
   const { t, locale } = usePage()
   const hero = heroAsset('HERO-01')
   const approved = reviews.status === 'approved' && reviews.entries.length > 0
   return (
     <>
-      <section className="wrap hero duo">
-        <div>
-          <div className="eyebrow">{t('place')}</div>
-          <h1>
-            {t('line1')} <em>{t('line2')}</em>
-          </h1>
-          <p>{t('home:description')}</p>
-          <div className="actions">
-            <Appointment />
-            <RouteLink variant="outline" to={href(locale, 'gallery')}>
-              {t('explore')}
-            </RouteLink>
+      <div className="heroFrame">
+        <HomeEffects />
+        <section className="wrap hero duo">
+          <div>
+            <div className="eyebrow">{t('place')}</div>
+            <h1>
+              <span>{t('line1')}</span> <em>{t('line2')}</em>
+            </h1>
+            <p>{t('home:description')}</p>
+            <div className="actions">
+              <Appointment />
+              <RouteLink variant="outline" to={href(locale, 'gallery')}>
+                {t('explore')}
+              </RouteLink>
+            </div>
           </div>
-        </div>
-        {(showPlaceholders || hero.status === 'ready') && (
-          <div className="portrait" data-fabric-slot="">
-            <ResponsiveImage
-              asset={hero}
-              model
-              priority
-              sizes="(min-width:768px) 43vw, 100vw"
-            />
-          </div>
-        )}
-      </section>
+          {(showPlaceholders || hero.status === 'ready') && (
+            <div className="portrait" data-fabric-slot="">
+              <ResponsiveImage
+                asset={hero}
+                model
+                priority
+                sizes="(min-width:768px) 43vw, 100vw"
+              />
+            </div>
+          )}
+        </section>
+      </div>
       <ul className="highlights">
         {[Clock, Scissors, Layers, MapPin].map((Icon, i) => (
           <li key={i}>
@@ -105,7 +102,7 @@ export default function Home() {
         <section className="wash blockSpace center">
           <h2>{t('reviews')}</h2>
           {approved ? (
-            reviews.entries.map((entry, i) => <Review key={i} {...entry} />)
+            <ReviewCarousel entries={reviews.entries} />
           ) : (
             <p data-placeholder="reviews">{t('pendingReview')}</p>
           )}

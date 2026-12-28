@@ -1,0 +1,331 @@
+.logo {
+  position: relative;
+}
+.logo picture,
+.hero h1 span {
+  display: block;
+}
+.logo .openingMark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+}
+.heroFrame {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.heroFrame .hero {
+  padding-bottom: clamp(4rem, 10vw, 10rem);
+}
+.silk {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: clamp(7rem, 20vw, 22rem);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(0deg, black 25%, transparent 98%);
+  background: repeating-radial-gradient(
+    ellipse 105% 140% at 25% -70%,
+    var(--color-ivory) 0%,
+    var(--color-neutral) 8%,
+    color-mix(in srgb, var(--color-champagne) 45%, var(--color-ivory)) 12%,
+    var(--color-ivory) 18%
+  );
+}
+.loom {
+  height: 130%;
+  width: 100%;
+  pointer-events: none;
+}
+.hero .actions .outline {
+  background: var(--color-ivory);
+  color: var(--color-noir);
+}
+.stage {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  place-items: start center;
+  overflow: clip;
+  padding: 1rem 0;
+  perspective: 90rem;
+  touch-action: pan-y pinch-zoom;
+}
+.slide {
+  grid-area: 1/1;
+  width: min(70%, 26rem);
+  min-width: 0;
+  transform-origin: center;
+  transition:
+    transform 0.52s var(--ease-editorial),
+    opacity 0.36s;
+}
+.slide.active {
+  z-index: 2;
+}
+.slide.previous {
+  transform: translateX(-99%) scale(0.86) rotateY(16deg);
+}
+.slide.next {
+  transform: translateX(99%) scale(0.86) rotateY(-16deg);
+}
+.slide.away {
+  visibility: hidden;
+  transform: scale(0.76);
+}
+.slide[inert] {
+  opacity: 0.64;
+}
+.slide[inert] .design > :not(.view) {
+  visibility: hidden;
+}
+.slide.active .view {
+  box-shadow: var(--shadow-float);
+}
+.slide .design {
+  text-align: center;
+  margin: 0;
+}
+.slideControls {
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.slideControls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--rule);
+  border-radius: 50%;
+}
+.slideControls span {
+  font-size: var(--text-label);
+}
+.cell {
+  break-inside: avoid;
+}
+dialog.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  inset: 0;
+  margin: 0;
+  overscroll-behavior: contain;
+  padding: max(1.2rem, env(safe-area-inset-top)) 1rem
+    max(1rem, env(safe-area-inset-bottom));
+  --ink: var(--color-noir);
+  --paper: var(--color-ivory);
+  --gold: var(--color-champagne);
+}
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.viewer .slideControls {
+  order: 2;
+}
+.viewer .viewerMedia {
+  order: 1;
+  width: 100%;
+  margin: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer .actions:not(.slideControls) {
+  order: 3;
+}
+.viewer .btn.text {
+  order: 4;
+}
+.viewer button {
+  flex-shrink: 0;
+}
+.viewer .viewerMedia :is(.photograph, .photo-slot) {
+  max-width: min(100%, max(12rem, calc(75dvh - 16rem)));
+  margin: 0 auto;
+}
+.viewer .btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.viewer h3 {
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+}
+.viewer .btn {
+  padding-block: 0.55rem;
+}
+.viewer .actions {
+  justify-content: center;
+}
+.review {
+  max-width: 50rem;
+}
+.review blockquote p {
+  font: 1.5rem/1.65 var(--font-display);
+}
+.review .slideControls {
+  margin-block: 1rem;
+}
+.review a {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1rem;
+  text-decoration: underline;
+}
+@media (width>=48rem) {
+  .slide {
+    width: min(33%, 25rem);
+  }
+  .viewer[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+    grid-template-rows: auto 1fr auto auto 1fr;
+    gap: 1.25rem;
+    padding: 3vw;
+  }
+  .viewer .viewerMedia {
+    grid-column: 1;
+    grid-row: 1/6;
+  }
+  .viewer .viewerMedia :is(.photograph, .photo-slot) {
+    max-width: min(100%, 64dvh);
+  }
+  .viewer > :not(.viewerMedia) {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .viewer > button:first-child {
+    justify-self: end;
+    grid-row: 1;
+  }
+  .viewer .actions:not(.slideControls) {
+    grid-row: 3;
+  }
+  .viewer .slideControls {
+    grid-row: 4;
+  }
+  .viewer .btn.text {
+    grid-row: 5;
+    align-self: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      opacity: 0.55;
+      translate: 0 6px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes settle {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .answers,
+  .review blockquote,
+  .reading [role="alert"],
+  form [role="status"] {
+    animation: arrive 0.26s ease-out;
+  }
+  .viewerMedia,
+  .loom,
+  .language:focus-within {
+    animation: settle 0.32s;
+  }
+  :where(.tiles a, .view) .photograph {
+    overflow: clip;
+  }
+  :where(.tiles a, .view) img,
+  .tiles .photo-slot,
+  .slideControls button,
+  .floating svg,
+  .back svg {
+    transition:
+      transform var(--slow) var(--ease-editorial),
+      background-color var(--motion);
+  }
+  .btn:active,
+  .round:active,
+  .slideControls button:active {
+    transform: scale(0.97);
+  }
+  .reading :is(input, textarea, select) {
+    transition:
+      border-color var(--motion),
+      box-shadow var(--motion);
+  }
+  .reading :is(input, textarea, select):focus {
+    box-shadow: 0 0 0 4px var(--color-neutral);
+  }
+  .reading details::details-content {
+    display: block;
+    overflow: clip;
+    block-size: 0;
+    opacity: 0;
+    interpolate-size: allow-keywords;
+    transition:
+      block-size 0.32s ease,
+      opacity 0.22s,
+      content-visibility 0.32s allow-discrete;
+  }
+  .reading details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tiles a:hover img,
+    .view:hover img {
+      transform: scale(1.035);
+    }
+    .tiles a:hover .photo-slot,
+    .back:hover svg {
+      transform: translateY(-4px);
+    }
+    .floating:hover svg {
+      transform: rotate(-10deg) scale(1.08);
+    }
+    .slideControls button:hover,
+    .hero .actions .outline:hover {
+      background: var(--color-neutral);
+      color: var(--color-noir);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+  .slide.previous {
+    transform: translateX(-104%);
+  }
+  .slide.next {
+    transform: translateX(104%);
+  }
+}
+
+.viewer button {
+  min-height: 44px;
+}
+.viewer .btn.text {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Keep sticky header compaction from adjusting restored scroll offsets. */
+html {
+  overflow-anchor: none;
+}

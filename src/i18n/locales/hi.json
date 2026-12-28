@@ -124,7 +124,16 @@
     "extra1": "गरारा",
     "extra2": "पारंपरिक",
     "extra3": "वेस्टर्न ड्रेस या फ्रॉक",
-    "extra4": "समारोह की पोशाक"
+    "extra4": "समारोह की पोशाक",
+    "results": "डिज़ाइन: {{count}}",
+    "position": "{{total}} में से {{number}}",
+    "prevReview": "पिछली समीक्षा",
+    "nextReview": "अगली समीक्षा",
+    "carousel": "स्लाइड संग्रह",
+    "translation": "अनुवाद",
+    "readReviews": "Google समीक्षाएँ देखें",
+    "writeReview": "समीक्षा लिखें",
+    "handoff": "अपना अनुरोध भेजने के लिए WhatsApp में आगे बढ़ें।"
   },
   "home": {
     "title": "मुखपृष्ठ",

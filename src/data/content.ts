@@ -8,8 +8,16 @@ export const pricing: Record<Category, number | null> = {
   SP: null,
 }
 type PendingCollection<T> = { status: 'pending' | 'approved'; entries: T[] }
-export const reviews: PendingCollection<{ text: string; attribution: string }> =
-  { status: 'pending', entries: [] }
+export type Review = {
+  text: string
+  attribution: string
+  language?: string
+  translations?: Partial<Record<import('../app/routes').Locale, string>>
+}
+export const reviews: PendingCollection<Review> = {
+  status: 'pending',
+  entries: [],
+}
 export const faq: PendingCollection<{
   id: string
   category: string
