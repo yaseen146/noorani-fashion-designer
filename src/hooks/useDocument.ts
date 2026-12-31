@@ -3,17 +3,26 @@ import { metadata } from '@/app/seo'
 import type { Page } from '@/data/navigation'
 import { useEffect, useState } from 'react'
 import type { Locale } from '@/app/routes'
+let initialVisit = true
 export function useDocument(
   locale: Locale,
   page: Page,
   title: string,
   description: string,
 ) {
+  const location = useLocation()
   const entry =
-    useLocation().key === 'default' && page === 'home' && locale === 'en'
+    location.key === 'default' &&
+    !location.hash &&
+    page === 'home' &&
+    locale === 'en'
   const [suggested, setSuggested] = useState<'hi' | 'mr'>()
   useEffect(() => {
-    if (!entry) return
+    if (!entry) {
+      initialVisit = false
+      return
+    }
+    if (!initialVisit) return
     let saved: string | null
     try {
       saved = localStorage.getItem('noorani.language')
@@ -60,5 +69,5 @@ export function useDocument(
       /* Storage may be disabled. */
     }
   }, [entry, locale, page, title, description])
-  return suggested
+  return entry ? suggested : undefined
 }

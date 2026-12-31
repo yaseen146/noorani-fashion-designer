@@ -1,2 +1,2 @@
-export const showPlaceholders =
-  import.meta.env?.DEV || import.meta.env?.MODE === 'design-preview'
+export const designPreview = import.meta.env?.MODE === 'design-preview'
+export const showPlaceholders = import.meta.env?.DEV || designPreview

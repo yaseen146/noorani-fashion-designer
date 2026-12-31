@@ -3,7 +3,12 @@ import { pricing, faq, reviews } from '../src/data/content'
 import { approvedOrigin } from '../src/app/seo'
 import { featured, covers } from '../src/data/catalogue'
 import sharp from 'sharp'
-import { assets, heroAsset, heroSources } from '../src/config/assets'
+import {
+  assets,
+  selectHero,
+  optionalPhoto,
+  heroSources,
+} from '../src/config/assets'
 import { hasModelView } from '../src/utils/media'
 const strict = process.argv.includes('--release')
 const ready = Object.values(assets).filter((a) => a.status === 'ready')
@@ -36,27 +41,24 @@ console.log(
     Object.keys(assets).length +
     ' registered assets',
 )
-const heroes = (
-  Object.keys(heroSources) as Array<keyof typeof heroSources>
-).map(heroAsset)
-if (heroes.some((asset) => !asset.id)) throw Error('Unknown hero source')
-
+for (const [slot, id] of Object.entries(heroSources))
+  if (!assets[slot] || !assets[id]) throw Error('Unknown hero source')
 if (strict) {
   const blockers: string[] = []
   const required = new Set([
-    heroSources['HERO-01'],
     ...featured,
     ...Object.values(covers),
-    ...Object.keys(assets).filter((id) => /^(BN|PR)-/.test(id)),
+    ...Object.keys(assets).filter((id) => /^BN-/.test(id)),
   ])
+  if (selectHero().status !== 'ready') blockers.push('Approved hero photo')
   const missing = [...required].filter((id) => assets[id].status !== 'ready')
   if (missing.length) blockers.push('Required photos ' + missing.join(', '))
   if (
     Object.values(assets).some(
-      (a) => a.status === 'pending' && !a.id.startsWith('HERO-'),
+      (a) => a.status === 'pending' && !optionalPhoto(a.id),
     )
   )
-    blockers.push('Unresolved portfolio or process assets')
+    blockers.push('Unresolved portfolio assets')
   if (!approvedOrigin()) blockers.push('Production origin')
   if (!business.ownerSpellingVerified) blockers.push('Founder spelling')
   if (

@@ -560,9 +560,6 @@ form.reading,
 .photograph figcaption {
   color: var(--ink);
 }
-.tiles :is(.photo-slot, .photograph) {
-  aspect-ratio: 3/4 !important;
-}
 
 .service li {
   display: flex;
@@ -593,4 +590,25 @@ header nav a[aria-current]:after {
   .language select {
     font-size: 0.8125rem;
   }
+}
+
+.previewNote {
+  font-size: var(--text-label);
+  text-align: center;
+  line-height: 1.6;
+  background: var(--color-neutral);
+  color: var(--color-charcoal);
+  padding: 0.55rem var(--spacing-gutter);
+}
+.mapPanel iframe {
+  width: 100%;
+  height: clamp(18rem, 34vw, 26rem);
+  border: var(--rule);
+}
+.mapPanel {
+  min-width: 0;
+  text-align: center;
+}
+.mapPanel small {
+  margin-top: 0.75rem;
 }

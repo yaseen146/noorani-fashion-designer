@@ -6,8 +6,8 @@ import {
   Phone,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { social } from '@/config/business'
-import { contactLinks } from '@/integrations/contact'
+
+import { contactLinks, directions } from '@/integrations/contact'
 import { ButtonLink } from './ui'
 export function Appointment() {
   const { t } = useTranslation()
@@ -43,8 +43,8 @@ export function MobileContactBar() {
         <MessageCircle />
         WhatsApp
       </a>
-      {social.verifiedDirections ? (
-        <a href={social.verifiedDirections}>
+      {directions ? (
+        <a href={directions} target="_blank" rel="noopener noreferrer">
           <MapPin />
           {t('directions')}
         </a>

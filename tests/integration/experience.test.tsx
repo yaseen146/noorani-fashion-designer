@@ -28,7 +28,10 @@ it('presents the original and labeled translation, supports review navigation an
   )
   expect(screen.getByText('[original fixture]')).toHaveAttribute('lang', 'mr')
   expect(screen.getByText('Translation')).toBeVisible()
-  expect(screen.queryByRole('link')).toBeNull()
+  expect(
+    screen.getByRole('link', { name: 'View Google reviews' }),
+  ).toHaveAttribute('href', expect.stringContaining('Noorani+Fashion+Designer'))
+  expect(screen.queryByRole('link', { name: 'Write a review' })).toBeNull()
   await user.click(screen.getByRole('button', { name: 'Next review' }))
   expect(screen.getByText('fixture B')).toBeVisible()
 })

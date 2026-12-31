@@ -1,9 +1,10 @@
+import { approvals } from '@/config/business'
 import { HomeEffects } from '@/animations/HomeEffects'
 import { ReviewCarousel } from '@/features/ReviewCarousel'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Scissors, MapPin, Layers, Clock } from 'lucide-react'
 import { href } from '@/app/routes'
-import { heroAsset } from '@/config/assets'
+import { selectHero } from '@/config/assets'
 import { showPlaceholders } from '@/config/preview'
 import { groups, covers, visible } from '@/data/catalogue'
 import { reviews } from '@/data/content'
@@ -15,7 +16,7 @@ import { RouteLink } from '@/components/ui'
 import { Featured } from '@/features/gallery/Designs'
 export default function Home() {
   const { t, locale } = usePage()
-  const hero = heroAsset('HERO-01')
+  const hero = selectHero()
   const approved = reviews.status === 'approved' && reviews.entries.length > 0
   return (
     <>
@@ -82,10 +83,13 @@ export default function Home() {
         </div>
       </section>
       <Featured />
-      {showPlaceholders && (
-        <section className="wrap blockSpace" data-placeholder="journey">
+      {(approvals.journey || showPlaceholders) && (
+        <section
+          className="wrap blockSpace"
+          data-placeholder={approvals.journey ? undefined : 'journey'}
+        >
           <h2>{t('journey')}</h2>
-          <p>{t('pendingReview')}</p>
+          {!approvals.journey && <p>{t('pendingReview')}</p>}
           <ol className="steps">
             {['consult', 'measure', 'stitch', 'fit'].map((step, i) => (
               <li key={step}>

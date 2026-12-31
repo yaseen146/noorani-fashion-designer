@@ -81,7 +81,7 @@ export function Viewer({
         {title} · {id}
       </h3>
       <SlideControls index={index} count={ids.length} move={move} />
-      <Variants key={id} asset={{ ...asset, ratio: '3:4' }} />
+      <Variants key={id} asset={asset} />
       <Enquiry subject={title + ' ' + id} />
     </dialog>
   )

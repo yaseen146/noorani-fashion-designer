@@ -29,10 +29,14 @@ export function ReviewCarousel({ entries }: { entries: Review[] }) {
       </blockquote>
       <SlideControls review index={index} count={entries.length} move={move} />
       {social.viewReviews && (
-        <a href={social.viewReviews}>{t('readReviews')}</a>
+        <a target="_blank" rel="noopener noreferrer" href={social.viewReviews}>
+          {t('readReviews')}
+        </a>
       )}
       {social.writeReview && (
-        <a href={social.writeReview}>{t('writeReview')}</a>
+        <a target="_blank" rel="noopener noreferrer" href={social.writeReview}>
+          {t('writeReview')}
+        </a>
       )}
     </section>
   )
