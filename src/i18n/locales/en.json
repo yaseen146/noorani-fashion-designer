@@ -1,6 +1,5 @@
 {
   "common": {
-    "progress": "Website development in progress.",
     "nav": "Navigation",
     "error": "Unable to display this page.",
     "pending": "Photography pending",
@@ -83,9 +82,8 @@
     "delivery": "Delivery",
     "appointments": "Appointments",
     "shop": "Store information",
-    "draft": "Draft policy · Pending review before publication",
     "storage": "Language preference",
-    "storageText": "This site saves the current language in your browser’s local storage when available. The page address determines which language you see. You can clear this preference in your browser settings.",
+    "storageText": "This site saves the current language in your browser’s local storage when available. The page address determines which language you see. You can clear this preference in your browser settings. We use session storage to play the logo introduction once per tab.",
     "messages": "Enquiries and WhatsApp",
     "messagesText": "The form prepares a message on your device. Opening WhatsApp shares the entered details with WhatsApp through a link. You choose whether to send the message to the shop. This website does not save your form entries.",
     "external": "External services",
@@ -120,12 +118,6 @@
     "SP2": "Design Consultation",
     "SP3": "Saree Fall & Pico",
     "SP4": "Embroidery & Handwork",
-    "extra0": "Sharara",
-    "extra1": "Gharara",
-    "extra2": "Traditional",
-    "extra3": "Western Dress/Frock",
-    "extra4": "Occasion Wear",
-    "results": "Designs: {{count}}",
     "position": "{{number}} of {{total}}",
     "prevReview": "Previous review",
     "nextReview": "Next review",
@@ -133,7 +125,10 @@
     "translation": "Translation",
     "readReviews": "View Google reviews",
     "writeReview": "Write a review",
-    "handoff": "Continue in WhatsApp to send your request."
+    "handoff": "Continue in WhatsApp to send your request.",
+    "results_one": "{{count}} design",
+    "results_other": "{{count}} designs",
+    "continueLanguage": "Continue in English"
   },
   "home": {
     "title": "Home",
@@ -149,7 +144,7 @@
   },
   "pricing": {
     "title": "Pricing",
-    "description": "Please request a quotation for your design."
+    "description": "Ask for a tailoring quote based on your design, measurements and fabric."
   },
   "about": {
     "title": "About Us",
@@ -170,5 +165,40 @@
   "missing": {
     "title": "Page not found",
     "description": "This address does not match a page."
+  },
+  "outfits": {
+    "BL-01": "Regular Blouses",
+    "BL-02": "Designer Blouses",
+    "BL-03": "Bridal Blouses",
+    "BL-04": "Padded Blouses",
+    "ET-01": "Salwar Suits",
+    "ET-02": "Punjabi Dresses",
+    "ET-03": "Anarkali Dresses",
+    "ET-04": "Kurtis",
+    "ET-05": "Lehenga Choli",
+    "ET-06": "Sharara",
+    "ET-07": "Gharara",
+    "ET-08": "Palazzo Suits",
+    "ET-09": "Patiala Suits",
+    "WE-01": "Western Dresses",
+    "WE-02": "Indo-Western Outfits",
+    "WE-03": "Gowns",
+    "WE-04": "Designer Top",
+    "WE-05": "Skirts",
+    "WE-06": "Trousers & Pants",
+    "WE-07": "Co-ord Sets",
+    "WE-08": "Jumpsuits",
+    "OC-01": "Bridal Wear",
+    "OC-02": "Wedding Outfits",
+    "OC-03": "Party Wear",
+    "OC-04": "Festive Wear",
+    "KD-01": "Children’s Traditional Outfit",
+    "KD-02": "Western Dress/Frock",
+    "KD-03": "Children’s Occasion Wear",
+    "SP-01": "Customised Stitching",
+    "SP-02": "Alterations & Fitting",
+    "SP-03": "Design Consultation",
+    "SP-04": "Saree Fall & Pico",
+    "SP-05": "Embroidery & Handwork"
   }
 }

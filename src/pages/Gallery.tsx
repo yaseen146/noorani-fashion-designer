@@ -17,6 +17,7 @@ export default function Gallery() {
       <Intro />
       <Featured />
       <section className="wrap blockSpace">
+        <h2 className="sr-only">{t('gallery')}</h2>
         <CategoryFilter
           label={t('gallery')}
           value={filter}

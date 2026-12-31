@@ -1,3 +1,7 @@
+import { business, social, approvals } from '../src/config/business'
+import { pricing, faq, reviews } from '../src/data/content'
+import { approvedOrigin } from '../src/app/seo'
+import { featured, covers } from '../src/data/catalogue'
 import sharp from 'sharp'
 import { assets, heroAsset, heroSources } from '../src/config/assets'
 import { hasModelView } from '../src/utils/media'
@@ -36,5 +40,42 @@ const heroes = (
   Object.keys(heroSources) as Array<keyof typeof heroSources>
 ).map(heroAsset)
 if (heroes.some((asset) => !asset.id)) throw Error('Unknown hero source')
-if (strict && !heroes.some((asset) => asset.status === 'ready' && asset.actual))
-  throw Error('Release needs an approved hero')
+
+if (strict) {
+  const blockers: string[] = []
+  const required = new Set([
+    heroSources['HERO-01'],
+    ...featured,
+    ...Object.values(covers),
+    ...Object.keys(assets).filter((id) => /^(BN|PR)-/.test(id)),
+  ])
+  const missing = [...required].filter((id) => assets[id].status !== 'ready')
+  if (missing.length) blockers.push('Required photos ' + missing.join(', '))
+  if (
+    Object.values(assets).some(
+      (a) => a.status === 'pending' && !a.id.startsWith('HERO-'),
+    )
+  )
+    blockers.push('Unresolved portfolio or process assets')
+  if (!approvedOrigin()) blockers.push('Production origin')
+  if (!business.ownerSpellingVerified) blockers.push('Founder spelling')
+  if (
+    Object.values(pricing).some(
+      (n) => n === null || !Number.isFinite(n) || n <= 0,
+    )
+  )
+    blockers.push('Starting prices')
+  if (faq.status !== 'approved' || !faq.entries.length)
+    blockers.push('Approved FAQ')
+  if (reviews.status !== 'approved' || !reviews.entries.length)
+    blockers.push('Approved reviews')
+  for (const [key, ok] of Object.entries(approvals)) if (!ok) blockers.push(key)
+  for (const url of [
+    'verifiedDirections',
+    'embed',
+    'viewReviews',
+    'writeReview',
+  ] as const)
+    if (!social[url]) blockers.push(url)
+  if (blockers.length) throw Error('Release blocked — ' + blockers.join(' / '))
+}

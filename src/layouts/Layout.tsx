@@ -1,3 +1,6 @@
+import { useScrollHistory } from '@/hooks/useScrollHistory'
+import { Link } from 'react-router-dom'
+import { href } from '@/app/routes'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Page } from '@/data/navigation'
@@ -20,10 +23,12 @@ export function Layout({
   page: Page
   children: ReactNode
 }) {
+  useScrollHistory()
   const { t } = useTranslation()
   const [scrolled, setScrolled] = useState(false)
-  useDocument(
+  const suggestion = useDocument(
     locale,
+    page,
     t(page + ':title') + ' | ' + business.name,
     t(page + ':description'),
   )
@@ -41,6 +46,17 @@ export function Layout({
       </a>
       <Navbar compact={scrolled} />
       <main id="content" tabIndex={-1}>
+        {suggestion && (
+          <div className="center wash">
+            <Link
+              className="btn text"
+              lang={suggestion}
+              to={href(suggestion, 'home')}
+            >
+              {t('continueLanguage', { lng: suggestion })}
+            </Link>
+          </div>
+        )}
         {children}
       </main>
       <Footer />

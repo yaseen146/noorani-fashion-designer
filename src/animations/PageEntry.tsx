@@ -1,7 +1,8 @@
+import { positions } from '@/hooks/useScrollHistory'
 import { useLayoutEffect, type ReactNode } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { reducedMotionQuery } from './preferences'
-const positions = new Map<string, number>()
+
 let hydrated = false
 export function PageEntry({ children }: { children: ReactNode }) {
   const location = useLocation()
@@ -9,18 +10,23 @@ export function PageEntry({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const main = document.getElementById('content')
     if (!main) return
-    const previous = history.scrollRestoration
-    history.scrollRestoration = 'manual'
+    let restore: number | undefined
     const anchor = document.getElementById(location.hash.slice(1))
     const saved = positions.get(location.key)
     let animation: Animation | undefined
-    if (hydrated) {
-      if (action === 'POP' && saved !== undefined)
-        window.scrollTo({ top: saved, behavior: 'instant' })
-      else if (anchor) anchor.scrollIntoView()
+    const motion = window.matchMedia?.(reducedMotionQuery)
+    const cancel = () => animation?.cancel()
+    motion?.addEventListener?.('change', cancel)
+    document.documentElement.dataset.hydrated = location.pathname
+    if (hydrated || location.key !== 'default') {
+      if (action === 'POP' && saved !== undefined) {
+        const apply = () => window.scrollTo({ top: saved, behavior: 'instant' })
+        apply()
+        restore = requestAnimationFrame(apply)
+      } else if (anchor) anchor.scrollIntoView()
       else if (window.scrollY) window.scrollTo({ top: 0, behavior: 'instant' })
       if (!main.closest('[inert]')) main.focus({ preventScroll: true })
-      if (!window.matchMedia?.(reducedMotionQuery).matches) {
+      if (!motion?.matches) {
         animation = main.animate?.(
           [
             { opacity: 0.65, translate: '0 8px' },
@@ -31,14 +37,12 @@ export function PageEntry({ children }: { children: ReactNode }) {
       }
     }
     hydrated = true
-    const save = () => positions.set(location.key, window.scrollY)
-    save()
-    if (positions.size > 80) positions.delete(positions.keys().next().value!)
-    window.addEventListener('scroll', save, { passive: true })
     return () => {
+      delete document.documentElement.dataset.hydrated
+      motion?.removeEventListener?.('change', cancel)
       animation?.cancel()
-      window.removeEventListener('scroll', save)
-      history.scrollRestoration = previous
+
+      if (restore !== undefined) cancelAnimationFrame(restore)
     }
   }, [action, location])
   return children

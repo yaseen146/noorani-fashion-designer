@@ -9,7 +9,7 @@ import { requestUrl, shopTime, validVisit } from '@/utils/appointments'
 function AppointmentForm({ today }: { today?: string }) {
   const { t } = usePage()
   const [requested, setRequested] = useState(false)
-  const [invalid, setInvalid] = useState(false)
+  const [invalid, setInvalid] = useState('')
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
@@ -18,16 +18,24 @@ function AppointmentForm({ today }: { today?: string }) {
       needs = value('needs'),
       service = value('service'),
       date = value('date')
-    if (
-      !name ||
-      !needs ||
-      !service ||
-      !validVisit(date, shopTime(new Date()).date)
-    ) {
-      setInvalid(true)
+    const field = !name
+      ? 'name'
+      : !service
+        ? 'service'
+        : !validVisit(date, shopTime(new Date()).date) ||
+            event.currentTarget.querySelector<HTMLInputElement>('[name=date]')
+              ?.validity.badInput
+          ? 'date'
+          : !needs
+            ? 'needs'
+            : ''
+    setInvalid(field)
+    if (field) {
+      event.currentTarget
+        .querySelector<HTMLElement>('[name=' + field + ']')
+        ?.focus()
       return
     }
-    setInvalid(false)
     setRequested(true)
     window.open(
       requestUrl(t('request'), [
@@ -43,9 +51,10 @@ function AppointmentForm({ today }: { today?: string }) {
   return (
     <form
       className="wrap reading"
+      noValidate
       onSubmit={submit}
       onInput={() => {
-        setInvalid(false)
+        setInvalid('')
         setRequested(false)
       }}
       autoComplete="off"
@@ -55,11 +64,23 @@ function AppointmentForm({ today }: { today?: string }) {
       <fieldset disabled={!today} className="fields">
         <label>
           {t('name')}
-          <input required maxLength={90} name="name" />
+          <input
+            required
+            maxLength={90}
+            name="name"
+            aria-invalid={invalid === 'name'}
+            aria-describedby={invalid === 'name' ? 'form-error' : undefined}
+          />
         </label>
         <label>
           {t('service')}
-          <select name="service" required defaultValue="">
+          <select
+            name="service"
+            aria-invalid={invalid === 'service'}
+            aria-describedby={invalid === 'service' ? 'form-error' : undefined}
+            required
+            defaultValue=""
+          >
             <option value="" disabled>
               —
             </option>
@@ -76,14 +97,31 @@ function AppointmentForm({ today }: { today?: string }) {
         </label>
         <label>
           {t('date')}
-          <input name="date" type="date" min={today} />
+          <input
+            name="date"
+            aria-invalid={invalid === 'date'}
+            aria-describedby={invalid === 'date' ? 'form-error' : undefined}
+            type="date"
+            min={today}
+          />
         </label>
         <label>
           {t('needs')}
-          <textarea required rows={4} name="needs" maxLength={600} />
+          <textarea
+            required
+            rows={4}
+            name="needs"
+            aria-invalid={invalid === 'needs'}
+            aria-describedby={invalid === 'needs' ? 'form-error' : undefined}
+            maxLength={600}
+          />
         </label>
       </fieldset>
-      {invalid && <p role="alert">{t('invalid')}</p>}
+      {invalid && (
+        <p id="form-error" role="alert">
+          {t('invalid')}
+        </p>
+      )}
       <button disabled={!today} type="submit" className="btn primary">
         {t('whatsapp')}
       </button>

@@ -17,6 +17,7 @@ for (const locale of locales) {
       for (const id of navigation) {
         const url = href(locale, id)
         const response = await page.goto(url)
+        await page.waitForSelector('html[data-hydrated]')
         const html = await response!.text()
         expect(html).toContain('data-route="' + locale + '/' + id + '"')
         expect(html).toContain(resources[locale][id].description)

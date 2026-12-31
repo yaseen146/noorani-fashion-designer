@@ -66,7 +66,7 @@ main .outline {
   outline: none;
 }
 main .btn.outline:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 3px solid var(--ink);
 }
 .center,
 .pageIntro:not(:has(.photo-slot, figure)) {
@@ -562,4 +562,35 @@ form.reading,
 }
 .tiles :is(.photo-slot, .photograph) {
   aspect-ratio: 3/4 !important;
+}
+
+.service li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+main :is(a, button, input, select, textarea, summary):focus-visible {
+  scroll-margin-block: 10rem 6rem;
+}
+html:is(:lang(hi), :lang(mr)) main :is(h1, h2, h3) {
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.booking .primary:focus-visible {
+  outline: 3px solid var(--paper);
+  box-shadow: none;
+}
+header nav a[aria-current]:after {
+  background: var(--color-charcoal);
+}
+@media (width<23rem) {
+  .logo img {
+    width: 6.25rem;
+  }
+  .language select {
+    font-size: 0.8125rem;
+  }
 }

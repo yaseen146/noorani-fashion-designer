@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { featured, visible, designKey } from '@/data/catalogue'
+import { featured, visible } from '@/data/catalogue'
 import { assets } from '@/config/assets'
 import { ResponsiveImage } from '@/components/Cards'
 import { SlideControls } from '@/components/SlideControls'
@@ -11,12 +11,11 @@ import { useSlides } from '@/hooks/useSlides'
 import { href } from '@/app/routes'
 import { Viewer } from './Viewer'
 export function Design({ id, ids }: { id: string; ids: string[] }) {
-  const { t, locale } = usePage()
+  const { t } = usePage()
   const opener = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
   const asset = { ...assets[id], ratio: '3:4' as const }
-  const title =
-    locale === 'en' && !id.startsWith('BL') ? asset.name : t(designKey(id))
+  const title = t('outfits:' + id)
   return (
     <div className="design">
       <button

@@ -33,6 +33,20 @@ omits optional semicolons. It also formats TSX, JSON, Markdown and CSS.
 
 Tailwind CSS v4 runs through the official Vite plugin. Use utilities in JSX
 and keep custom CSS after the Tailwind import in `src/index.css`. Shared
-CSS variables can be defined there in `:root` as the design system evolves.
+tokens live in `src/styles/tokens.css`.
 
 See [foundation checks](docs/foundation.md) for testing, prerendering and image preparation.
+
+## Project guide
+
+React 19 and strict TypeScript run on Vite 7. React Router and i18next share route and language information between static rendering and hydration. No backend stores enquiries.
+
+- `src/app`, `layouts`, `context` and `hooks` handle routes, SEO, locale and shell behavior.
+- `src/pages`, `components` and `features` contain route modules and shared UI. Motion is isolated to Gallery.
+- `src/config`, `data`, `integrations` and `utils` hold business facts, media records and enquiry logic.
+- `src/i18n/locales`, `styles`, `animations` and `three` contain copy, typography, transitions and optional effects.
+- `scripts` prepares assets and HTML. `tests` contains unit, integration and browser checks.
+
+Branch from updated `develop`, use Conventional Commits and open a PR back to `develop`. Wait for CI and supervisor review. Merging and deployment require separate approval. Keep private briefs, originals and credentials out of this public repository.
+
+See the [completion matrix](docs/completion.md) for evidence and release dependencies.
