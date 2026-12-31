@@ -3,10 +3,10 @@ import { usePage } from '@/hooks/usePage'
 import { ArrowUpRight } from 'lucide-react'
 import { href } from '@/app/routes'
 import { assets } from '@/config/assets'
-import { business } from '@/config/business'
-import { showPlaceholders } from '@/config/preview'
+import { business, social } from '@/config/business'
+import { useState } from 'react'
 import { visible } from '@/data/catalogue'
-import { contactLinks } from '@/integrations/contact'
+import { contactLinks, directions, mapEmbed } from '@/integrations/contact'
 import { ButtonLink, RouteLink } from './ui'
 import { Appointment } from './Contact'
 import { ResponsiveImage } from './Cards'
@@ -76,6 +76,49 @@ export function Enquiry({
     </ButtonLink>
   )
 }
+function MapPanel({ src }: { src: string }) {
+  const { t } = useTranslation()
+  const [state, setState] = useState<'idle' | 'open' | 'failed'>('idle')
+  return (
+    <div className="mapPanel">
+      {state === 'open' ? (
+        <iframe
+          src={src}
+          title={t('mapTitle')}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          ref={(frame) => {
+            if (!frame) return
+            const fail = () => setState('failed')
+            frame.addEventListener('error', fail)
+            return () => frame.removeEventListener('error', fail)
+          }}
+        />
+      ) : (
+        <div className="mapSpace">
+          {state === 'failed' && <span role="status">{t('mapError')}</span>}
+          <button
+            className="btn outline"
+            type="button"
+            onClick={() => setState('open')}
+          >
+            {t('loadMap')}
+          </button>
+        </div>
+      )}
+      <small>{t('mapPending')}</small>
+      <a
+        className="btn text"
+        target="_blank"
+        rel="noopener noreferrer"
+        href={social.mapCandidate}
+      >
+        {t('directMap')}
+      </a>
+    </div>
+  )
+}
 export function LocationBlock({ home = false }: { home?: boolean }) {
   const { locale, t } = usePage()
   return (
@@ -89,21 +132,41 @@ export function LocationBlock({ home = false }: { home?: boolean }) {
           <br />
           {t('closed')}
         </p>
-        {home ? (
-          <RouteLink variant="outline" to={href(locale, 'contact')}>
-            {t('contact:title')}
-          </RouteLink>
-        ) : (
-          <button className="btn outline" disabled>
-            {t('directions')} · {t('unavailable')}
-          </button>
+        <div className="actions">
+          {home && (
+            <RouteLink variant="outline" to={href(locale, 'contact')}>
+              {t('contact:title')}
+            </RouteLink>
+          )}
+          {directions ? (
+            <ButtonLink
+              variant="outline"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={directions}
+            >
+              {t('directions')}
+            </ButtonLink>
+          ) : (
+            !home && (
+              <button className="btn outline" disabled>
+                {t('directions')} · {t('unavailable')}
+              </button>
+            )
+          )}
+        </div>
+        {social.viewReviews && (
+          <a
+            className="btn text"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={social.viewReviews}
+          >
+            {t('readReviews')}
+          </a>
         )}
       </div>
-      {showPlaceholders && (
-        <div className="mapSpace" data-placeholder="map">
-          {t('unavailable')}
-        </div>
-      )}
+      {mapEmbed && <MapPanel src={mapEmbed} />}
     </section>
   )
 }

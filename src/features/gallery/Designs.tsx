@@ -14,7 +14,7 @@ export function Design({ id, ids }: { id: string; ids: string[] }) {
   const { t } = usePage()
   const opener = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
-  const asset = { ...assets[id], ratio: '3:4' as const }
+  const asset = assets[id]
   const title = t('outfits:' + id)
   return (
     <div className="design">

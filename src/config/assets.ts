@@ -35,17 +35,23 @@ for (const [prefix, names] of Object.entries(groups)) {
   })
 }
 
-export function heroAsset(id: keyof typeof heroSources): Asset {
-  const source = assets[heroSources[id]]
-  const crop = assets[id]
-  return {
-    ...source,
-    ratio: '4:5',
-    actual: crop.status === 'ready' ? crop.actual : source.actual,
-    model: crop.status === 'ready' ? crop.model : source.model,
-    modelPairApproved:
-      crop.status === 'ready'
-        ? crop.modelPairApproved
-        : source.modelPairApproved,
+// Each slot prefers its reviewed portrait crop, then its mapped outfit.
+export function selectHero(registry = assets): Asset {
+  for (const slot of Object.keys(heroSources) as (keyof typeof heroSources)[]) {
+    for (const asset of [registry[slot], registry[heroSources[slot]]]) {
+      if (asset?.status === 'ready' && asset.actual?.sources.length)
+        return { ...asset, ratio: '4:5' }
+    }
   }
+  return {
+    ...registry[heroSources['HERO-01']],
+    status: 'pending',
+    actual: null,
+    model: null,
+    modelPairApproved: false,
+    ratio: '4:5',
+  }
+}
+export function optionalPhoto(id: string) {
+  return /^(HERO|PR)-/.test(id)
 }

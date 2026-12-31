@@ -18,6 +18,7 @@ export function PageEntry({ children }: { children: ReactNode }) {
     const cancel = () => animation?.cancel()
     motion?.addEventListener?.('change', cancel)
     document.documentElement.dataset.hydrated = location.pathname
+    if (!hydrated && anchor) anchor.scrollIntoView?.({ behavior: 'instant' })
     if (hydrated || location.key !== 'default') {
       if (action === 'POP' && saved !== undefined) {
         const apply = () => window.scrollTo({ top: saved, behavior: 'instant' })

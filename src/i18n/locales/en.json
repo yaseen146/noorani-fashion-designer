@@ -128,7 +128,15 @@
     "handoff": "Continue in WhatsApp to send your request.",
     "results_one": "{{count}} design",
     "results_other": "{{count}} designs",
-    "continueLanguage": "Continue in English"
+    "continueLanguage": "Continue in English",
+    "previewNote": "Design preview · Final photography, prices and business details are awaiting approval.",
+    "loadMap": "Load Google Maps",
+    "mapTitle": "Noorani Fashion Designer in Bopodi, Pune",
+    "directMap": "Open in Google Maps",
+    "mapPending": "Preview location · Please confirm the pin with the shop before travelling.",
+    "mapError": "Map unavailable. Use the direct link below.",
+    "mapPrivacy": "Loading the map connects your browser to Google. Directions and review links open Google Maps. Google’s privacy policy applies.",
+    "reviewPrivacy": "The reviews link opens Google Maps. Google’s privacy policy applies."
   },
   "home": {
     "title": "Home",

@@ -128,7 +128,15 @@
     "handoff": "विनंती पाठवण्यासाठी WhatsApp मध्ये पुढे जा.",
     "results_one": "{{count}} डिझाइन",
     "results_other": "{{count}} डिझाइन्स",
-    "continueLanguage": "मराठीत पाहा"
+    "continueLanguage": "मराठीत पाहा",
+    "previewNote": "डिझाइनची झलक · अंतिम छायाचित्रे, दर आणि दुकानाची माहिती यांना मंजुरी मिळणे बाकी आहे.",
+    "loadMap": "Google Maps लोड करा",
+    "mapTitle": "बोपोडी, पुणे येथील Noorani Fashion Designer चा नकाशा",
+    "directMap": "Google Maps मध्ये उघडा",
+    "mapPending": "नकाशावरील ठिकाणाची खात्री करणे बाकी आहे. येण्यापूर्वी दुकानाशी संपर्क साधून पत्ता तपासा.",
+    "mapError": "नकाशा उघडला नाही. खालील लिंक वापरा.",
+    "mapPrivacy": "नकाशा लोड केल्यावर तुमचा ब्राउझर Google शी जोडला जातो. मार्ग आणि अभिप्राय यांच्या लिंक Google Maps मध्ये उघडतात. Google चे गोपनीयता धोरण लागू होते.",
+    "reviewPrivacy": "अभिप्रायाची लिंक Google Maps मध्ये उघडते. Google चे गोपनीयता धोरण लागू होते."
   },
   "home": {
     "title": "मुखपृष्ठ",

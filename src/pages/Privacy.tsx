@@ -1,3 +1,4 @@
+import { mapEmbed } from '@/integrations/contact'
 import { Intro } from '@/components/Editorial'
 import { usePage } from '@/hooks/usePage'
 import { href } from '@/app/routes'
@@ -21,6 +22,9 @@ export default function Privacy() {
             <section id={key} key={key}>
               <h2>{t(key)}</h2>
               <p>{t(key + 'Text')}</p>
+              {key === 'external' && (
+                <p>{t(mapEmbed ? 'mapPrivacy' : 'reviewPrivacy')}</p>
+              )}
             </section>
           ))}
           <Link className="under" to={href(locale, 'contact')}>

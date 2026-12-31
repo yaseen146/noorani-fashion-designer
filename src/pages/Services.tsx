@@ -1,15 +1,10 @@
-import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 import { groups, covers } from '@/data/catalogue'
 import { services } from '@/data/services'
 import { Intro, Photo, Enquiry, Booking } from '@/components/Editorial'
 import { usePage } from '@/hooks/usePage'
 export default function Services() {
   const { t } = usePage()
-  const { hash } = useLocation()
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView?.()
-  }, [hash])
+
   return (
     <>
       <Intro banner="BN-04" />

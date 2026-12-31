@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    { "src": "^/(hi|mr)/?$", "dest": "/$1/index.html" },
+    {
+      "src": "^/((?:(?:hi|mr)/)?(?:services|gallery|pricing|about|contact|faq|privacy))/?$",
+      "dest": "/$1/index.html"
+    },
+    { "src": "^/$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    { "src": "^/(hi|mr)/.*$", "dest": "/$1/404.html", "status": 404 },
+    { "src": "^/.*$", "dest": "/404.html", "status": 404 }
+  ]
+}

@@ -1,3 +1,4 @@
+import { designPreview } from '@/config/preview'
 import { useScrollHistory } from '@/hooks/useScrollHistory'
 import { Link } from 'react-router-dom'
 import { href } from '@/app/routes'
@@ -44,6 +45,9 @@ export function Layout({
       <a className="skip" href="#content">
         {t('skip')}
       </a>
+      {designPreview && (
+        <aside className="previewNote">{t('previewNote')}</aside>
+      )}
       <Navbar compact={scrolled} />
       <main id="content" tabIndex={-1}>
         {suggestion && (

@@ -24,7 +24,14 @@ export function ResponsiveImage({
   if (asset.status === 'excluded') return null
   const source = variant?.sources[0]
   if (!variant || !source || failed === source.src)
-    return <Feedback state="empty" />
+    return (
+      <div
+        className="photo-slot"
+        style={{ aspectRatio: asset.ratio.replace(':', ' / ') }}
+      >
+        <Feedback state="empty" />
+      </div>
+    )
   return (
     <figure
       className="photograph"
